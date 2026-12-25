@@ -99,7 +99,7 @@ jobs:
           INI_VALUES: ${{ inputs.ini-values }}
 
       - name: Install PHP with extensions.
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           coverage: ${{ inputs.coverage }}
           extensions: ${{ inputs.extensions }}
@@ -120,7 +120,7 @@ jobs:
 
       - name: Configure PHP extensions before tests.
         if: ${{ inputs.test-extensions != '' }}
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           coverage: ${{ inputs.coverage }}
           extensions: ${{ inputs.test-extensions }}
