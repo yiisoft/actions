@@ -67,14 +67,14 @@ jobs:
           extensions: ${{ inputs.extensions }}
           coverage: none
 
-      - name: Install Composer dependencies
-        uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
-
       - if: ${{ inputs.required-packages != '' }}
         name: Install required packages.
         uses: yiisoft/actions/install-packages@master
         with:
           packages: ${{ inputs.required-packages }}
+
+      - name: Install Composer dependencies
+        uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
 
       - name: Download rector config
         if: ${{ inputs.download-config == true}}

@@ -72,6 +72,12 @@ jobs:
           php-version: ${{ matrix.php }}
           tools: ${{ inputs.tools }}
 
+      - if: ${{ inputs.required-packages != '' }}
+        name: Install required packages.
+        uses: yiisoft/actions/install-packages@master
+        with:
+          packages: ${{ inputs.required-packages }}
+
       - name: Install Composer dependencies
         if: inputs.usePackageBin == true
         uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
@@ -84,12 +90,6 @@ jobs:
         run: |
           read -r -a composer_require_options <<< "${COMPOSER_REQUIRE_OPTIONS}"
           composer require --dev roave/backward-compatibility-check "${composer_require_options[@]}"
-
-      - if: ${{ inputs.required-packages != '' }}
-        name: Install required packages.
-        uses: yiisoft/actions/install-packages@master
-        with:
-          packages: ${{ inputs.required-packages }}
 
       - name: Run roave/backward-compatibility-check.
         run: vendor/bin/roave-backward-compatibility-check
