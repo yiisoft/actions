@@ -57,14 +57,14 @@ jobs:
           extensions: ${{ inputs.extensions }}
           tools: cs2pr
 
-      - name: Install Composer dependencies
-        uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
-
       - if: ${{ inputs.required-packages != '' }}
         name: Install required packages.
         uses: yiisoft/actions/install-packages@master
         with:
           packages: ${{ inputs.required-packages }}
+
+      - name: Install Composer dependencies
+        uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
 
       - name: Static analysis.
         run: vendor/bin/psalm --config="$INPUTS_PSALM_CONFIG" --shepherd --stats --output-format=github --php-version="$MATRIX_PHP"
