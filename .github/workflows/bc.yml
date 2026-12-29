@@ -42,6 +42,13 @@ on:
         default: '--with-all-dependencies --no-progress --ansi'
         required: false
         type: string
+      allow-insecure-dependencies:
+        description: >-
+          Allow Composer to install dependencies with known security advisories
+          when resolving dependencies of an old tag (useful for BC checks).
+        default: false
+        required: false
+        type: boolean
 
 permissions:
   contents: read
@@ -71,6 +78,10 @@ jobs:
           ini-values: ${{ inputs.ini-values }}
           php-version: ${{ matrix.php }}
           tools: ${{ inputs.tools }}
+
+      - name: Allow insecure dependencies
+        if: ${{ inputs.allow-insecure-dependencies }}
+        run: composer config --global policy.advisories.block false
 
       - if: ${{ inputs.required-packages != '' }}
         name: Install required packages.
